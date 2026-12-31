@@ -58,7 +58,7 @@
     var actions = links.length
       ? links.map(function (l, i) {
           var label = links.length > 1 ? "Cek di " + esc(l.label) : "Cek di Shopee";
-          return '<a class="btn ' + (i === 0 ? "btn-dark" : "btn-outline") + '" href="' + esc(l.url) + '" target="_blank" rel="sponsored noopener">' + label + ARROW + "</a>";
+          return '<a class="btn ' + (i === 0 ? "btn-dark" : "btn-outline") + '" href="' + esc(l.url) + '" data-produk="' + esc(p.id) + '" data-link="' + (i + 1) + '" target="_blank" rel="sponsored noopener">' + label + ARROW + "</a>";
         }).join("")
       : '<span class="btn" aria-disabled="true">Link menyusul</span>';
     return '<article class="card">' + media +
@@ -294,6 +294,36 @@
     if (ios) show("Ketuk tombol Bagikan di Safari (kotak dengan panah ke atas), lalu pilih <strong>Tambah ke Layar Utama</strong>.", false);
   }
   installBanner();
+
+  // Analytics GoatCounter: hitung kunjungan per halaman + klik link keluar.
+  // Tanpa cookie dan tanpa data pribadi. Kosongkan GOATCOUNTER untuk mematikan.
+  var GOATCOUNTER = "";
+  function analytics() {
+    if (!GOATCOUNTER || /^(localhost|127\.|\[::1\])/.test(location.hostname)) return;
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = "https://gc.zgo.at/count.js";
+    s.setAttribute("data-goatcounter", "https://" + GOATCOUNTER + ".goatcounter.com/count");
+    document.head.appendChild(s);
+
+    // Klik link keluar dicatat sebagai event: "shopee/<id-produk>" atau "keluar/<domain>".
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest("a[href]");
+      if (!a || a.host === location.host || !/^https?:/.test(a.protocol)) return;
+      var pid = a.getAttribute("data-produk");
+      var path = pid ? "shopee/" + pid + (a.getAttribute("data-link") > 1 ? "-" + a.getAttribute("data-link") : "") : "keluar/" + a.hostname.replace(/^www\./, "");
+      var title = pid ? (a.closest(".card") && a.closest(".card").querySelector("h3") || {}).textContent || pid : a.textContent.trim();
+      if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: path, title: title, event: true });
+    });
+
+    var foot = document.querySelector(".site-footer .wrap");
+    if (foot) {
+      var p = document.createElement("p");
+      p.textContent = "Jumlah kunjungan dihitung dengan GoatCounter, tanpa cookie dan tanpa data pribadi.";
+      foot.appendChild(p);
+    }
+  }
+  analytics();
 
   Promise.all([getJSON("data/products.json"), getJSON("data/categories.json"), getJSON("data/tips.json")])
     .then(function (r) {

@@ -81,7 +81,7 @@ data/products.json  data produk (skema di atas)
 data/categories.json  8 kategori: slug, name, short (urutan = urutan tampil)
 data/tips.json      daftar artikel: id, title, summary, category, status ("terbit" = link ke tips/<id>.html, "segera" = belum terbit)
 assets/css/style.css  tema Volt
-assets/js/app.js    render semua halaman dari data/*.json + menu bawah HP (TABS)
+assets/js/app.js    render semua halaman dari data/*.json + menu bawah HP (TABS) + analytics GoatCounter (GOATCOUNTER)
 assets/img/         foto produk
 assets/icons/       ikon aplikasi (PNG) untuk layar HP
 manifest.webmanifest  data aplikasi untuk "Tambahkan ke layar utama"
@@ -131,6 +131,7 @@ Prinsip: **mobile-first**, ringan, dan bisa jalan sebagai static site di GitHub 
 - 25 Nov 2026: bisa dipasang di layar HP (nomor 5): `manifest.webmanifest`, `sw.js`, ikon di `assets/icons/`, tag manifest + apple-touch-icon di `<head>` semua halaman (halaman baru wajib ikut). Ajakan "Pasang di layar HP" muncul di beranda (Android: tombol Pasang; iPhone: petunjuk Bagikan > Tambah ke Layar Utama), bisa ditutup dengan "Nanti". Kelima perbaikan selesai.
 - 27 Nov 2026: solusi cepat "Setang geter di kecepatan rendah" di `perawatan.html` yang mengarah ke produk Jalu Stang Besi di katalog (`produk.html?q=jalu`, tanpa link affiliate langsung). Insight komunitas ditulis ulang tanpa atribusi.
 - 27 Nov 2026: kartu kedua di `spklu.html`: peta Google My Maps "Charger Polytron" (44 titik dari daftar stasiun aplikasi Polytron, dibuat di akun owner, link viewer). Data sumbernya (CSV) disimpan di luar repo. Kartu beranda menyebut kedua peta.
+- 31 Des 2026: analytics GoatCounter (gratis, tanpa cookie, boleh untuk situs bisnis kecil) dipasang lewat `app.js`, jadi otomatis aktif di semua halaman yang memuat `app.js`. Kode situs di konstanta `GOATCOUNTER`; kosong = mati. Klik tombol Shopee dicatat sebagai event `shopee/<id-produk>` (link ke-2 dst. `-2`, `-3`), link keluar lain `keluar/<domain>`. Tidak menghitung dari localhost. Footer otomatis menampilkan catatan pemakaian GoatCounter. Dashboard: `https://<kode>.goatcounter.com` (akun owner).
 
 ## 9. Checklist sebelum buka PR
 
